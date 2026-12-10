@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215936-46B4-BKMProblem17ComplexRegionCriticalPointsAndValues",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine all critical points of the real momentum map $\\Phi=(h,f)$ lying over $w^2-4z<0$ and find the critical value of each point. A point is critical when $\\operatorname{rank}_{\\mathbb R} \\mathrm{d}\\Phi<2$.\n\nFor a pair of real levels $(H,F)$, set\n$$P_{H,F}(\\lambda)=\\lambda^2H-\\lambda F-c(\\lambda).$$\nCan the critical values on this region be characterized by the multiple nonreal roots of $P_{H,F}$? Determine whether a pair is a critical value of this restriction exactly when $P_{H,F}$ has a multiple nonreal root.",
+          "title": "Critical points and values in the complex-eigenvalue region of the rational Benenti system (Problem 17)",
+          "value": "Identifying the critical locus supplies the levels and phase points for the singular-fiber problem that immediately follows in the source. A nonreal multiple-root criterion connects those singular levels to the algebra of the real separation polynomial."
+        },
+        "zh": {
+          "statement": "确定实动量映射 $\\Phi=(h,f)$ 在 $w^2-4z<0$ 上方的全部临界点，并求出每个临界点的临界值。临界点指 $\\operatorname{rank}_{\\mathbb R} \\mathrm{d}\\Phi<2$ 的点。\n\n给定一对实水平值 $(H,F)$，令\n$$P_{H,F}(\\lambda)=\\lambda^2H-\\lambda F-c(\\lambda).$$\n能否用 $P_{H,F}$ 的非实重根刻画该区域内的临界值？具体而言，判断一对水平值是上述限制映射的临界值，是否等价于 $P_{H,F}$ 有非实重根。",
+          "title": "有理 Benenti 系统复特征值区域的临界点与临界值（第 17 题）",
+          "value": "临界点分类给出原文下一题研究奇异纤维所需的相空间点和水平值。非实重根判据把这些奇异水平与实系数分离多项式的代数结构联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section 4.3, Complex case, Problem 17, PDF page 32. Setup on pages 27–28 and 31.",
+        "path": "README.md",
+        "prior_credit": "Problem 17 is posed in the cited preprint by Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev. The supplied source gives the system and the separation relations.",
+        "revision": "c56f6cb13e59b7fdd3e6b3726b074cc07126d323",
+        "sha256": "117d858ed0a2a8dd0b69c207cb93c36c2e456f7c4a005f35eaeeeae4fe76739d"
+      },
+      "state": "preparing",
+      "target_digest": "4826eb32bc62f2ad9378c783361c6409da521f2972e191c878f82ce0adf0529a"
+    }
+  }
 }

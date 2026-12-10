@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $c\\in\\mathbb R[\\lambda]$ be a monic quintic with five distinct real roots and $c(0)>0$. Take $N=2$, $n=1$, $d=1$, and $m(\\lambda)=\\lambda$.",
+      "id": "admissible-quintic",
+      "lean_fragment": "  let Admissible (c : Polynomial ℝ) : Prop :=\n    c.Monic ∧ c.natDegree = 5 ∧ 0 < c.eval 0 ∧\n      ∃ roots : Fin 5 → ℝ, Function.Injective roots ∧ ∀ i, c.eval (roots i) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real phase coordinates are $(w,z,p_1,p_2)$ on $T^*\\mathbb R^2$, where $p_1,p_2$ are dual to $w,z$. Restrict to $U=\\{(w,z)\\in\\mathbb R^2:w^2-4z<0\\}$ and allow all real momenta over $U$.",
+      "id": "real-cotangent-domain",
+      "lean_fragment": "  let PhasePoint := ℝ × ℝ × ℝ × ℝ\n\n  let Level := ℝ × ℝ\n\n  let Admissible (c : Polynomial ℝ) : Prop :=\n    c.Monic ∧ c.natDegree = 5 ∧ 0 < c.eval 0 ∧\n      ∃ roots : Fin 5 → ℝ, Function.Injective roots ∧ ∀ i, c.eval (roots i) = 0\n\n  let InComplexRegion (x : PhasePoint) : Prop :=\n    x.1 ^ 2 - 4 * x.2.1 < 0\n\n  let upperEigenvalue (x : PhasePoint) : ℂ :=\n    ⟨-x.1 / 2, Real.sqrt (4 * x.2.1 - x.1 ^ 2) / 2⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The companion matrix and rational potential are\n$$M=\\begin{pmatrix}-w&1\\\\-z&0\\end{pmatrix},\\qquad c(M)M^{-1}=g_1M+g_2 I.$$\nHere $z>0$ on $U$, so the potential is defined throughout $U$.",
+      "id": "rational-potential",
+      "lean_fragment": "  let upperEigenvalue (x : PhasePoint) : ℂ :=\n    ⟨-x.1 / 2, Real.sqrt (4 * x.2.1 - x.1 ^ 2) / 2⟩\n\n  let complexEval (c : Polynomial ℝ) (q : ℂ) : ℂ :=\n    c.eval₂ (algebraMap ℝ ℂ) q\n\n  let potential (c : Polynomial ℝ) (q : ℂ) : ℂ :=\n    complexEval c q / q\n\n  let zeroCovectorLevels (c : Polynomial ℝ) (q : ℂ) : Level :=\n    let value := potential c q\n    let g₁ := value.im / q.im\n    (g₁, q.re * g₁ - value.re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Hamiltonian and its commuting first integral are\n$$\\begin{aligned}\nh&=\\tfrac12(2p_1p_2+wp_2^2)+g_1,\\\\\nf&=\\tfrac12(-p_1^2-2wp_1p_2+(z-w^2)p_2^2)-g_2.\n\\end{aligned}$$",
+      "id": "momentum-map",
+      "lean_fragment": "  let momentum (c : Polynomial ℝ) (x : PhasePoint) : Level :=\n    let w := x.1\n    let z := x.2.1\n    let p₁ := x.2.2.1\n    let p₂ := x.2.2.2\n    let zeroLevels := zeroCovectorLevels c (upperEigenvalue x)\n    ( (2 * p₁ * p₂ + w * p₂ ^ 2) / 2 + zeroLevels.1,\n      (-(p₁ ^ 2) - 2 * w * p₁ * p₂ + (z - w ^ 2) * p₂ ^ 2) / 2 + zeroLevels.2 )",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine all critical points of the real momentum map $\\Phi=(h,f)$ lying over $w^2-4z<0$ and find the critical value of each point. A point is critical when $\\operatorname{rank}_{\\mathbb R} \\mathrm{d}\\Phi<2$.",
+      "id": "critical-point-classification",
+      "lean_fragment": "  ∀ c : Polynomial ℝ, Admissible c →\n    (∀ (x : PhasePoint) (value : Level),\n      (CriticalPoint c x ∧ momentum c x = value) ↔\n        ∃ w : ℝ, CriticalCandidate c w ∧\n          x = (w, candidateZ c w, 0, 0) ∧ value = candidateLevels c w) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and find the critical value of each point. A point is critical when $\\operatorname{rank}_{\\mathbb R} \\mathrm{d}\\Phi<2$.",
+      "id": "critical-value-image",
+      "lean_fragment": "  let CriticalValue (c : Polynomial ℝ) (value : Level) : Prop :=\n    ∃ x : PhasePoint, CriticalPoint c x ∧ momentum c x = value\n\n  let remainingRoot (c : Polynomial ℝ) (w : ℝ) : ℝ :=\n    2 * w - c.coeff 4\n\n  let candidateZ (c : Polynomial ℝ) (w : ℝ) : ℝ :=\n    (c.coeff 3 + 3 * w ^ 2 - 2 * c.coeff 4 * w) / 2\n\n  let CriticalCandidate (c : Polynomial ℝ) (w : ℝ) : Prop :=\n    let z := candidateZ c w\n    w ^ 2 - 4 * z < 0 ∧ -(remainingRoot c w) * z ^ 2 = c.coeff 0\n\n  let candidateLevels (c : Polynomial ℝ) (w : ℝ) : Level :=\n    let z := candidateZ c w\n    let r := remainingRoot c w\n    (c.coeff 2 - 2 * w * z + r * (w ^ 2 + 2 * z),\n      z ^ 2 - 2 * r * w * z - c.coeff 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a pair of real levels $(H,F)$, set\n$$P_{H,F}(\\lambda)=\\lambda^2H-\\lambda F-c(\\lambda).$$\nCan the critical values on this region be characterized by the multiple nonreal roots of $P_{H,F}$? Determine whether a pair is a critical value of this restriction exactly when $P_{H,F}$ has a multiple nonreal root.",
+      "id": "multiple-nonreal-root",
+      "lean_fragment": "  let separationPolynomial (c : Polynomial ℝ) (value : Level) : Polynomial ℝ :=\n    Polynomial.C value.1 * Polynomial.X ^ 2 - Polynomial.C value.2 * Polynomial.X - c\n\n  let HasMultipleNonrealRoot (P : Polynomial ℝ) : Prop :=\n    ∃ q : ℂ, q.im ≠ 0 ∧ complexEval P q = 0 ∧ complexEval P.derivative q = 0\n\n  ∀ c : Polynomial ℝ, Admissible c →\n    (∀ (x : PhasePoint) (value : Level),\n      (CriticalPoint c x ∧ momentum c x = value) ↔\n        ∃ w : ℝ, CriticalCandidate c w ∧\n          x = (w, candidateZ c w, 0, 0) ∧ value = candidateLevels c w) ∧\n    (∀ value : Level,\n      CriticalValue c value ↔ HasMultipleNonrealRoot (separationPolynomial c value))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c56f6cb13e59b7fdd3e6b3726b074cc07126d323",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies a complete classification of the critical points together with their levels and a second characterization of exactly those levels by the multiple nonreal roots of the separation polynomial.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev pose Problem 17 in Section 4.3 of their 2026 preprint. Sections 4.1 and 4.3 provide the system and its separation relations.",
+      "motivation": "The critical points and their levels identify the singular fibers studied in the next problem. A criterion using multiple nonreal roots relates those singular levels to the algebra of the separation polynomial.",
+      "statement": "Determine all critical points of the real momentum map $\\Phi=(h,f)$ lying over $w^2-4z<0$ and find the critical value of each point. A point is critical when $\\operatorname{rank}_{\\mathbb R} \\mathrm{d}\\Phi<2$.\n\nFor a pair of real levels $(H,F)$, set\n$$P_{H,F}(\\lambda)=\\lambda^2H-\\lambda F-c(\\lambda).$$\nCan the critical values on this region be characterized by the multiple nonreal roots of $P_{H,F}$? Determine whether a pair is a critical value of this restriction exactly when $P_{H,F}$ has a multiple nonreal root.",
+      "title": "Critical points and values in the complex-eigenvalue region of the rational Benenti system (Problem 17)"
+    },
+    "zh": {
+      "contribution": "本命题给出实动量映射在负判别式开域上的完整临界点候选及其对应水平值，并要求证明临界值与分离多项式存在非实重根之间的充要关系。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 在 2026 年预印本第 4.3 节直接提出第 17 题。系统及分离关系取自第 4.1 节与第 4.3 节。",
+      "motivation": "临界点及其对应水平值确定了下一题所研究的奇异纤维。非实重根判据把这些奇异水平与分离多项式的代数结构联系起来。",
+      "statement": "确定实动量映射 $\\Phi=(h,f)$ 在 $w^2-4z<0$ 上方的全部临界点，并求出每个临界点的临界值。临界点指 $\\operatorname{rank}_{\\mathbb R} \\mathrm{d}\\Phi<2$ 的点。\n\n给定一对实水平值 $(H,F)$，令\n$$P_{H,F}(\\lambda)=\\lambda^2H-\\lambda F-c(\\lambda).$$\n能否用 $P_{H,F}$ 的非实重根刻画该区域内的临界值？具体而言，判断一对水平值是上述限制映射的临界值，是否等价于 $P_{H,F}$ 有非实重根。",
+      "title": "有理 Benenti 系统复特征值区域的临界点与临界值（第 17 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215936-46B4-BKMProblem17ComplexRegionCriticalPointsAndValues",
+  "review_scope": {
+    "boundary_cases": "The collapsed discriminant boundary and rational pole are excluded by the open base. Real repeated roots fail the nonreal criterion, and any real level with no realizing critical point is outside the critical image.",
+    "correspondence": {
+      "conclusion": "One equivalence classifies the graph of critical points and values by explicit real candidates. The other identifies precisely the critical values by existence of a multiple nonreal root.",
+      "correspondence": "The real derivative appears on the actual side of the graph equivalence, and the algebraic candidate descriptions are on its other side. The characteristic roots and the rational potential recover the same real Hamiltonian and first integral.",
+      "definitions": "The companion coordinates, ordered real covectors, rational potential and ordered momentum map agree with Sections 4.1 and 4.3. Criticality is failure of surjectivity of the real differential.",
+      "hypotheses": "The statement uses every real monic quintic with five distinct real roots and positive constant term, and all real phase points above the strict negative discriminant base.",
+      "reviewer": "site-review-ehgObn3Do04NslrW-sFbI89t3izVvCxcmFxp954ejmM",
+      "scope": "The clauses cover both sentences of Problem 17 and the system definitions they use. The neighboring topology question has its own source coordinate in Problem 18.",
+      "source_statement": "Problem 17 asks for all critical points of the real momentum map in the complex-eigenvalue region, their values, and characterization of those values by multiple nonreal roots."
+    },
+    "dependencies": "The setup from Sections 4.1 and 4.3 and the separation polynomial on page 32 determine the obligations. The formal statement uses Mathlib for real differentiation, complex numbers and real polynomials.",
+    "domains": "The domain consists of all real cotangent points above the open base. The codomain consists of all pairs of real levels. The polynomial criterion evaluates the real polynomial and its derivative over the complex numbers.",
+    "nonvacuity": "The base contains the position with first coordinate zero and second coordinate one. Five distinct negative integer roots give an admissible quintic. Every real pair of momenta over an admitted base point is permitted.",
+    "preparer": "site-publication-c56f6cb13e59b7fdd3e6b3726b074cc07126d323",
+    "reviewer": "site-review-ehgObn3Do04NslrW-sFbI89t3izVvCxcmFxp954ejmM",
+    "source_sha256": "117d858ed0a2a8dd0b69c207cb93c36c2e456f7c4a005f35eaeeeae4fe76739d",
+    "target_digest": "4826eb32bc62f2ad9378c783361c6409da521f2972e191c878f82ce0adf0529a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 4.3, Complex case, Problem 17, PDF page 32. Setup on pages 27–28 and 31.",
+    "path": "README.md",
+    "prior_credit": "Problem 17 is posed in the cited preprint by Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev. The supplied source gives the system and the separation relations.",
+    "revision": "c56f6cb13e59b7fdd3e6b3726b074cc07126d323",
+    "sha256": "117d858ed0a2a8dd0b69c207cb93c36c2e456f7c4a005f35eaeeeae4fe76739d"
+  },
+  "source_digest": "117d858ed0a2a8dd0b69c207cb93c36c2e456f7c4a005f35eaeeeae4fe76739d",
+  "sources": {
+    "README.md": {
+      "sha256": "117d858ed0a2a8dd0b69c207cb93c36c2e456f7c4a005f35eaeeeae4fe76739d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let PhasePoint := ℝ × ℝ × ℝ × ℝ\n\n  let Level := ℝ × ℝ\n\n  let Admissible (c : Polynomial ℝ) : Prop :=\n    c.Monic ∧ c.natDegree = 5 ∧ 0 < c.eval 0 ∧\n      ∃ roots : Fin 5 → ℝ, Function.Injective roots ∧ ∀ i, c.eval (roots i) = 0\n\n  let InComplexRegion (x : PhasePoint) : Prop :=\n    x.1 ^ 2 - 4 * x.2.1 < 0\n\n  let upperEigenvalue (x : PhasePoint) : ℂ :=\n    ⟨-x.1 / 2, Real.sqrt (4 * x.2.1 - x.1 ^ 2) / 2⟩\n\n  let complexEval (c : Polynomial ℝ) (q : ℂ) : ℂ :=\n    c.eval₂ (algebraMap ℝ ℂ) q\n\n  let potential (c : Polynomial ℝ) (q : ℂ) : ℂ :=\n    complexEval c q / q\n\n  let zeroCovectorLevels (c : Polynomial ℝ) (q : ℂ) : Level :=\n    let value := potential c q\n    let g₁ := value.im / q.im\n    (g₁, q.re * g₁ - value.re)\n\n  let momentum (c : Polynomial ℝ) (x : PhasePoint) : Level :=\n    let w := x.1\n    let z := x.2.1\n    let p₁ := x.2.2.1\n    let p₂ := x.2.2.2\n    let zeroLevels := zeroCovectorLevels c (upperEigenvalue x)\n    ( (2 * p₁ * p₂ + w * p₂ ^ 2) / 2 + zeroLevels.1,\n      (-(p₁ ^ 2) - 2 * w * p₁ * p₂ + (z - w ^ 2) * p₂ ^ 2) / 2 + zeroLevels.2 )\n\n  let CriticalPoint (c : Polynomial ℝ) (x : PhasePoint) : Prop :=\n    InComplexRegion x ∧\n      ¬ Function.Surjective (fun dx : PhasePoint => (fderiv ℝ (momentum c) x) dx)\n\n  let CriticalValue (c : Polynomial ℝ) (value : Level) : Prop :=\n    ∃ x : PhasePoint, CriticalPoint c x ∧ momentum c x = value\n\n  let remainingRoot (c : Polynomial ℝ) (w : ℝ) : ℝ :=\n    2 * w - c.coeff 4\n\n  let candidateZ (c : Polynomial ℝ) (w : ℝ) : ℝ :=\n    (c.coeff 3 + 3 * w ^ 2 - 2 * c.coeff 4 * w) / 2\n\n  let CriticalCandidate (c : Polynomial ℝ) (w : ℝ) : Prop :=\n    let z := candidateZ c w\n    w ^ 2 - 4 * z < 0 ∧ -(remainingRoot c w) * z ^ 2 = c.coeff 0\n\n  let candidateLevels (c : Polynomial ℝ) (w : ℝ) : Level :=\n    let z := candidateZ c w\n    let r := remainingRoot c w\n    (c.coeff 2 - 2 * w * z + r * (w ^ 2 + 2 * z),\n      z ^ 2 - 2 * r * w * z - c.coeff 1)\n\n  let separationPolynomial (c : Polynomial ℝ) (value : Level) : Polynomial ℝ :=\n    Polynomial.C value.1 * Polynomial.X ^ 2 - Polynomial.C value.2 * Polynomial.X - c\n\n  let HasMultipleNonrealRoot (P : Polynomial ℝ) : Prop :=\n    ∃ q : ℂ, q.im ≠ 0 ∧ complexEval P q = 0 ∧ complexEval P.derivative q = 0\n\n  ∀ c : Polynomial ℝ, Admissible c →\n    (∀ (x : PhasePoint) (value : Level),\n      (CriticalPoint c x ∧ momentum c x = value) ↔\n        ∃ w : ℝ, CriticalCandidate c w ∧\n          x = (w, candidateZ c w, 0, 0) ∧ value = candidateLevels c w) ∧\n    (∀ value : Level,\n      CriticalValue c value ↔ HasMultipleNonrealRoot (separationPolynomial c value))\n",
+    "state": "preparing",
+    "target_digest": "4826eb32bc62f2ad9378c783361c6409da521f2972e191c878f82ce0adf0529a"
+  },
+  "target_id": "proposition"
+}

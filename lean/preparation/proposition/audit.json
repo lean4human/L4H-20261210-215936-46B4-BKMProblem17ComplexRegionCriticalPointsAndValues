@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypothesis excludes a zero constant term, repeated roots of the input polynomial and a change of its degree. It allows either sign of each individual nonzero root subject to the stated assumptions.",
+      "clause": "admissible-quintic",
+      "conclusion": "Both characterization obligations apply for every polynomial satisfying that predicate, with the same polynomial throughout each classification.",
+      "definitions": "The admissible polynomial is monic of natural degree five, and the value at zero is its constant coefficient.",
+      "dependencies": "The companion system uses two dimensions, a quintic numerator and the spectral variable as the degree one denominator. All these choices are fixed by the frozen definitions.",
+      "hypotheses": "Monicity, degree five, strict positivity at zero and five distinct real roots match the setup in Sections 4.1 and 4.3.",
+      "nonvacuity": "The product of the five monic linear factors with zeros at the integers from negative five through negative one is admissible and has constant coefficient one hundred twenty.",
+      "quantifiers": "The outer universal quantifier ranges over real polynomials. Each admissible polynomial has five pairwise distinct real zeros witnessed by an injective family.",
+      "scope_and_credit": "The polynomial conditions come from Bolsinov, Konyaev and Matveev, Sections 4.1 and 4.3. The vanishing coefficient in Section 3 is a local normalization. Section 4.3 retains the next coefficient in its reconstruction formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero discriminant and the pole at the second coordinate equal to zero lie outside the open base. At an included point the square root has strictly positive argument.",
+      "clause": "real-cotangent-domain",
+      "conclusion": "The upper eigenvalue has real part negative one half of the first coordinate and strictly positive imaginary part, and the other eigenvalue is its conjugate.",
+      "definitions": "The four entries are the two position coordinates followed by their dual momenta. The upper complex eigenvalue is obtained from the positive square root of the opposite discriminant.",
+      "dependencies": "The companion matrix and the characteristic roots in equation (28) fix the coordinate convention. The proof obligations impose this region through the definition of critical point.",
+      "hypotheses": "Membership of the open base is determined by a strict negative discriminant. The condition places no bound on the real momenta.",
+      "nonvacuity": "The positions zero and one belong to the open base, and every pair of real momenta over that position is allowed.",
+      "quantifiers": "Both position coordinates and both cotangent coordinates vary over the reals. Every covector above the negative discriminant set is included.",
+      "scope_and_credit": "Sections 4.1 through 4.3 supply the real companion coordinates and the conjugate separation coordinates used in the original authors’ Problem 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the pole or at a repeated companion eigenvalue these scalar formulas can have a zero denominator. Every differentiated point lies in an open neighborhood avoiding both cases.",
+      "clause": "rational-potential",
+      "conclusion": "The imaginary part determines the coefficient of the companion matrix. The second component of the zero-covector level pair is the negative of the coefficient of the identity, as required for the first integral.",
+      "definitions": "The matrix is the companion operator with the specified negative first column and second column one then zero. The Lean scalar potential evaluates the polynomial at its upper eigenvalue and divides by that eigenvalue.",
+      "dependencies": "The paper’s real matrix identity gives the scalar relation on the upper eigenspace. Its real and imaginary parts recover the two real coefficients and conjugation supplies the lower eigenspace relation.",
+      "hypotheses": "Strict negative discriminant gives a nonzero determinant and a nonzero upper eigenvalue with positive imaginary part. The rational potential and the formulas for its components are defined on the entire open base.",
+      "nonvacuity": "At the positions zero and one the upper eigenvalue is the imaginary unit and the determinant is one, so both divisions are defined for every admissible polynomial.",
+      "quantifiers": "For each admissible polynomial and each point of the open base, the potential coefficients are real scalars determined at that position.",
+      "scope_and_credit": "The companion matrix comes from Section 4.1 and the rational potential from Section 4.3. The scalar expression is an equivalent encoding of the original authors’ coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two components are smooth in a neighborhood of each point over the open base, including the zero covector, so the real differential is taken in the ambient phase coordinates.",
+      "clause": "momentum-map",
+      "conclusion": "Both kinetic expressions carry one half and agree term by term with the frozen source. The second component has negative squared first momentum, negative mixed term and the displayed second momentum coefficient.",
+      "definitions": "The first momentum-map component is the Hamiltonian and adds the first potential coefficient. The second is the first integral and subtracts the second potential coefficient.",
+      "dependencies": "The kinetic terms and the signs of the potential corrections follow Sections 4.1 and 4.3. The zero-covector level formula supplies those same potential corrections in Lean.",
+      "hypotheses": "The fixed real companion coordinates and the rational potential of the degree one denominator system determine both components.",
+      "nonvacuity": "Both formulas can be evaluated at every zero covector over the open base and at arbitrary nonzero real covectors there.",
+      "quantifiers": "The kinetic and potential formulas are evaluated for every pair of real cotangent momenta at each allowed base point.",
+      "scope_and_credit": "The Hamiltonian and the first integral are the pair defined by Bolsinov, Konyaev and Matveev for the system in Problem 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict inequality discards candidates with repeated real companion eigenvalues. The constant term equation requires the residual real root to be negative on the allowed base.",
+      "clause": "critical-point-classification",
+      "conclusion": "Every actual critical point with its value is represented by a candidate parameter, and every retained candidate supplies an actual critical point and its given value. The candidate second position is fixed by the fourth and third coefficients in the squared quadratic factor form.",
+      "definitions": "Critical point means that the real differential fails to map onto the real two-dimensional level space at a point over the open base. The candidate condition consists of a scalar quintic equation and a strict discriminant test.",
+      "dependencies": "The graph uses the actual real derivative and the two real momentum components. The finite enumeration is expressed by the candidate polynomial and the full two-coordinate value formula.",
+      "hypotheses": "The open base condition is imposed at the actual phase point and again at each candidate position. Vanishing of the two real momenta appears on the candidate side of the equivalence as a conclusion of the classification.",
+      "nonvacuity": "The base and polynomial parameter set are nonempty. The classification allows a particular admissible polynomial to have no retained candidate and imposes both sides of the equivalence for all such polynomials.",
+      "quantifiers": "For every admissible polynomial, every real phase point and every real level pair, the target classifies membership in the entire graph of the critical locus and its values.",
+      "scope_and_credit": "This is the critical-point instruction in the first sentence of Problem 17. The coefficient-based classification is the proposed answer encoded in the frozen target for proof or disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values attained only at regular phase points or only outside the open base are excluded by the realizing critical point condition.",
+      "clause": "critical-value-image",
+      "conclusion": "The graph obligation gives the value of every classified critical point and covers the entire image. The candidate pair uses the quadratic coefficient of the separation polynomial to read the first level and the linear coefficient to read the second.",
+      "definitions": "A critical value is the image of a critical point under the ordered real momentum map. Candidate levels are an explicit ordered pair obtained from the original polynomial coefficients and the candidate base coordinates.",
+      "dependencies": "The critical image depends on the critical point predicate and the same momentum map as the first obligation. It is subsequently compared with the independent root condition for every pair.",
+      "hypotheses": "The phase point that realizes the value must satisfy the critical point predicate, which includes strict negativity of its position discriminant.",
+      "nonvacuity": "The statement compares level pairs in the full real plane. It allows the critical image to be empty for a parameter and does not use a prior existence assumption.",
+      "quantifiers": "Every real level pair is quantified. It is a critical value precisely when some allowed critical phase point realizes the pair as its momentum-map value.",
+      "scope_and_credit": "This is the request to find the critical values in the first sentence of Problem 17. Problem 18 separately asks about the topology and degeneration of singular fibers over such values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonzero imaginary part condition excludes real repeated roots. The derivative predicate allows every multiplicity of at least two and does not impose a sign choice on the imaginary part.",
+      "clause": "multiple-nonreal-root",
+      "conclusion": "A critical value of the restriction implies a multiple nonreal root, and a multiple nonreal root implies a critical value of the same restriction. This is the affirmative proposition posed for proof or disproof.",
+      "definitions": "The separation polynomial adds the quadratic term with the first level, subtracts the linear term with the second level and subtracts the input quintic. The root witness is nonreal and annihilates both the polynomial and its derivative.",
+      "dependencies": "Polynomial evaluation over the complex numbers and the formal polynomial derivative express the multiple-root condition, which is compared with the actual critical image of the real differential.",
+      "hypotheses": "The level coordinates and coefficients remain real, and the real critical value is taken over the strict negative discriminant region.",
+      "nonvacuity": "The root test is imposed on all real levels without assuming any root exists. Any witness then has a distinct conjugate because the polynomial coefficients are real.",
+      "quantifiers": "The biconditional ranges over every real level pair for every admissible polynomial. The root predicate uses an existential complex root witness.",
+      "scope_and_credit": "The second question and its displayed polynomial are in Section 4.3, Problem 17 on PDF page 32. The paired formulas in Problems 11 and 14 concern a different potential or a different region.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c00b1b66de1b6ef916988ef7f7a25c23c48f0136a85bff1356d7a5b190539c24",
+  "repository": "lean4human/L4H-20261210-215936-46B4-BKMProblem17ComplexRegionCriticalPointsAndValues",
+  "reviewer_operation": "site-review-ehgObn3Do04NslrW-sFbI89t3izVvCxcmFxp954ejmM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the fixed quintic assumptions, real cotangent domain, complex eigenvalues, rational potential and real momentum map from Sections 4.1 and 4.3. The two directions of the graph classification account for all critical phase points and their values. The separate equivalence accounts for the original question about characterization by multiple nonreal roots at every real level pair. These are the two sentences and displayed separation polynomial of Problem 17 on page 32.",
+  "source_digest": "117d858ed0a2a8dd0b69c207cb93c36c2e456f7c4a005f35eaeeeae4fe76739d",
+  "target_id": "proposition"
+}

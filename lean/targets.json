@@ -24,6 +24,30 @@
           "value": "临界点分类给出原文下一题研究奇异纤维所需的相空间点和水平值。非实重根判据把这些奇异水平与实系数分离多项式的代数结构联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The collapsed discriminant boundary and rational pole are excluded by the open base. Real repeated roots fail the nonreal criterion, and any real level with no realizing critical point is outside the critical image.",
+        "correspondence": {
+          "conclusion": "One equivalence classifies the graph of critical points and values by explicit real candidates. The other identifies precisely the critical values by existence of a multiple nonreal root.",
+          "correspondence": "The real derivative appears on the actual side of the graph equivalence, and the algebraic candidate descriptions are on its other side. The characteristic roots and the rational potential recover the same real Hamiltonian and first integral.",
+          "definitions": "The companion coordinates, ordered real covectors, rational potential and ordered momentum map agree with Sections 4.1 and 4.3. Criticality is failure of surjectivity of the real differential.",
+          "hypotheses": "The statement uses every real monic quintic with five distinct real roots and positive constant term, and all real phase points above the strict negative discriminant base.",
+          "reviewer": "site-review-ehgObn3Do04NslrW-sFbI89t3izVvCxcmFxp954ejmM",
+          "scope": "The clauses cover both sentences of Problem 17 and the system definitions they use. The neighboring topology question has its own source coordinate in Problem 18.",
+          "source_statement": "Problem 17 asks for all critical points of the real momentum map in the complex-eigenvalue region, their values, and characterization of those values by multiple nonreal roots."
+        },
+        "dependencies": "The setup from Sections 4.1 and 4.3 and the separation polynomial on page 32 determine the obligations. The formal statement uses Mathlib for real differentiation, complex numbers and real polynomials.",
+        "domains": "The domain consists of all real cotangent points above the open base. The codomain consists of all pairs of real levels. The polynomial criterion evaluates the real polynomial and its derivative over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "edc0f7162c955714dc74d6977d3fd64423ab9b312e80ce6bca7e3cca78076e8b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c00b1b66de1b6ef916988ef7f7a25c23c48f0136a85bff1356d7a5b190539c24"
+        },
+        "nonvacuity": "The base contains the position with first coordinate zero and second coordinate one. Five distinct negative integer roots give an admissible quintic. Every real pair of momenta over an admitted base point is permitted.",
+        "preparer": "site-publication-c56f6cb13e59b7fdd3e6b3726b074cc07126d323",
+        "reviewer": "site-review-ehgObn3Do04NslrW-sFbI89t3izVvCxcmFxp954ejmM",
+        "source_sha256": "117d858ed0a2a8dd0b69c207cb93c36c2e456f7c4a005f35eaeeeae4fe76739d",
+        "target_digest": "4826eb32bc62f2ad9378c783361c6409da521f2972e191c878f82ce0adf0529a"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "c56f6cb13e59b7fdd3e6b3726b074cc07126d323",
         "sha256": "117d858ed0a2a8dd0b69c207cb93c36c2e456f7c4a005f35eaeeeae4fe76739d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4826eb32bc62f2ad9378c783361c6409da521f2972e191c878f82ce0adf0529a"
     }
   }
